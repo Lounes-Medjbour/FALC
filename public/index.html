@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClairFALC — Traducteur Facile À Lire et à Comprendre</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div>
+        <h1>ClairFALC</h1>
+        <p class="subtitle">Comprendre facilement les textes compliqués</p>
+      </div>
+      <div id="user-bar" class="user-bar hidden">
+        <span id="user-name"></span>
+        <button id="logout-btn" class="btn btn-secondary">Déconnexion</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ÉCRAN 1 : CONNEXION / INSCRIPTION -->
+    <section id="auth-section" class="card auth-card">
+      <div class="tabs">
+        <button id="tab-login" class="tab active" type="button">Se connecter</button>
+        <button id="tab-register" class="tab" type="button">Créer un compte</button>
+      </div>
+
+      <form id="auth-form">
+        <div id="nom-group" class="form-group hidden">
+          <label for="nom">Votre prénom ou nom</label>
+          <input type="text" id="nom" placeholder="Ex : Lounes" />
+        </div>
+
+        <div class="form-group">
+          <label for="email">Adresse email</label>
+          <input type="email" id="email" required placeholder="lounes@test.com" />
+        </div>
+
+        <div class="form-group">
+          <label for="password">Mot de passe (6 caractères minimum)</label>
+          <input type="password" id="password" required placeholder="••••••••" />
+        </div>
+
+        <p id="auth-error" class="error-msg hidden" role="alert"></p>
+        <button type="submit" id="auth-submit" class="btn btn-primary btn-full">Se connecter</button>
+      </form>
+    </section>
+
+    <!-- ÉCRAN 2 : APPLICATION PRINCIPALE -->
+    <section id="app-section" class="hidden">
+      <!-- Barre d'accessibilité -->
+      <div class="card accessibility-bar" aria-label="Réglages de lecture">
+        <strong>Confort de lecture :</strong>
+        <div class="controls">
+          <label>
+            Taille :
+            <select id="pref-font-size">
+              <option value="medium">Normale</option>
+              <option value="large">Grande</option>
+              <option value="xlarge">Très grande</option>
+            </select>
+          </label>
+
+          <label>
+            Police :
+            <select id="pref-font-family">
+              <option value="sans-serif">Standard</option>
+              <option value="dyslexic">Adaptée Dyslexie</option>
+            </select>
+          </label>
+
+          <button type="button" id="pref-contrast" class="btn btn-secondary">
+            Contraste élevé : Désactivé
+          </button>
+        </div>
+      </div>
+
+      <!-- Zone de traduction -->
+      <div class="card">
+        <div class="card-header-row">
+          <h2>1. Collez votre texte compliqué</h2>
+          <button type="button" id="fill-example-btn" class="btn btn-secondary">
+            Remplir avec un exemple
+          </button>
+        </div>
+
+        <textarea
+          id="source-text"
+          rows="6"
+          placeholder="Collez ici un courrier administratif, un contrat, une notice médicale ou un cours..."
+        ></textarea>
+
+        <div class="action-row">
+          <button type="button" id="translate-btn" class="btn btn-primary">
+            Traduire en FALC
+          </button>
+          <span id="loading-msg" class="loading hidden">Traduction en cours...</span>
+        </div>
+        <p id="translate-error" class="error-msg hidden" role="alert"></p>
+      </div>
+
+      <!-- Résultat FALC -->
+      <article id="result-card" class="card result-card hidden" aria-live="polite">
+        <div class="card-header-row">
+          <h2 id="res-title">Résultat en FALC</h2>
+          <button type="button" id="speak-btn" class="btn btn-primary">
+            🔊 Écouter le texte
+          </button>
+        </div>
+
+        <div id="res-falc-text" class="falc-output"></div>
+
+        <div id="res-actions-box" class="info-box actions-box hidden">
+          <h3>✅ Ce que vous devez faire</h3>
+          <ul id="res-actions-list"></ul>
+        </div>
+
+        <div id="res-words-box" class="info-box words-box hidden">
+          <h3>📖 Mots difficiles expliqués</h3>
+          <ul id="res-words-list"></ul>
+        </div>
+      </article>
+
+      <!-- Historique -->
+      <section class="card">
+        <h2>2. Mes documents simplifiés (Historique)</h2>
+        <p id="history-empty" class="muted">Aucun document enregistré pour le moment.</p>
+        <div id="history-list" class="history-list"></div>
+      </section>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
